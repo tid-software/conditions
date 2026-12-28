@@ -5,12 +5,11 @@
     <RestorePackagesPath>$(MSBuildThisFileDirectory)../../artifacts/consumer-cache</RestorePackagesPath>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="TIDS.Conditions" Version="$(VersionPrefix)" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
-    <PackageReference Include="TIDS.Conditions.DependencyInjection" Version="$(VersionPrefix)" />
-    <PackageReference Include="TIDS.Conditions.Logging" Version="$(VersionPrefix)" />
-    <PackageReference Include="TIDS.Conditions.Generators" Version="$(VersionPrefix)" PrivateAssets="all" />
-    <PackageReference Include="TIDS.Conditions.Analyzers" Version="$(VersionPrefix)" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="TIDS.Conditions" />
+    <PackageReference Include="TIDS.Conditions.DependencyInjection" />
+    <PackageReference Include="TIDS.Conditions.Logging" />
+    <PackageReference Include="TIDS.Conditions.Generators" PrivateAssets="all" />
+    <PackageReference Include="TIDS.Conditions.Analyzers" PrivateAssets="all" />
   </ItemGroup>
 </Project>

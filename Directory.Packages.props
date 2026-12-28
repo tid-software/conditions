@@ -1,0 +1,27 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Keep the compiler extensions usable on Roslyn 5.0. Test them on the newer host. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+    <PackageVersion Update="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" Condition="'$(MSBuildProjectName)' == 'TIDS.Conditions.Tests'" />
+    <PackageVersion Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
+    <!-- Only tests and the package consumer build a concrete service provider. -->
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+    <PackageVersion Update="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+  </ItemGroup>
+
+  <!-- The smoke project must resolve the exact local builds, never a later version in the feed. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PackageSmoke'">
+    <PackageVersion Include="TIDS.Conditions;TIDS.Conditions.Generators;TIDS.Conditions.Analyzers" Version="[$(ConditionsVersion)]" />
+    <PackageVersion Include="TIDS.Conditions.Logging" Version="[$(ConditionsLoggingVersion)]" />
+    <PackageVersion Include="TIDS.Conditions.DependencyInjection" Version="[$(ConditionsDependencyInjectionVersion)]" />
+  </ItemGroup>
+</Project>

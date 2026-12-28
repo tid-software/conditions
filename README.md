@@ -33,20 +33,22 @@ Each chain stops on its first failed rule. Keep the returned chain when composin
 
 ## Packages
 
-| Package | Purpose |
-| --- | --- |
-| `TIDS.Conditions` | .NET Standard 2.0 and .NET 11 guards, results and policy builder |
-| `TIDS.Conditions.Logging` | .NET 11 source-generated events for Microsoft `ILogger` |
-| `TIDS.Conditions.DependencyInjection` | .NET 11 default and keyed policies, with opt-in host logging |
-| `TIDS.Conditions.Generators` | Optional C# incremental generator for partial models |
-| `TIDS.Conditions.Analyzers` | Optional compiler diagnostics for inconsistent rules |
+Use the same package IDs on .NET 10 and .NET 11. NuGet selects the appropriate build when you restore. You can upgrade the application framework without renaming any package references.
 
-When testing repeated builds of the same package version, clear the ignored `artifacts/consumer-cache` first.
+| Package | Purpose | .NET 10 | .NET 11 |
+| --- | --- | --- | --- |
+| `TIDS.Conditions` | Guards, results and policies | `netstandard2.0` with a portable result | `net11.0` with a C# union |
+| `TIDS.Conditions.Logging` | Source-generated Microsoft `ILogger` events | `net10.0` | `net11.0` |
+| `TIDS.Conditions.DependencyInjection` | Default and keyed policies with opt-in host logging | `net10.0` | `net11.0` |
+| `TIDS.Conditions.Generators` | Optional validation for partial models | Roslyn 5.0+ | Roslyn 5.0+ |
+| `TIDS.Conditions.Analyzers` | Optional diagnostics for inconsistent rules | Roslyn 5.0+ | Roslyn 5.0+ |
+
+The core also supports other .NET Standard 2.0 consumers. The generator and analyzer run in the compiler. They share the core's version. Logging and DI follow it by default and can release independently. See the [versioning policy](https://github.com/tid-software/conditions/blob/master/eng/Versioning.md).
 
 Build the packages from source using the [verification commands](#build-and-verify). To use a local build from another directory, replace the feed path below with your absolute path.
 
 ```sh
-dotnet add package TIDS.Conditions --version 0.1.0 --source /path/to/conditions/artifacts/packages
+dotnet add package TIDS.Conditions --source /path/to/conditions/artifacts/packages
 ```
 
 ## Configure an instance
@@ -101,7 +103,9 @@ builder.Services.AddConditions(options => options.UseResults().WithLogging());
 builder.Services.AddConditions("domain", options => options.ThrowOnFailure());
 ```
 
-Inject `IConditions` or use `[FromKeyedServices("domain")] IConditions conditions`. The DI adapter resolves the host's `ILogger<IConditions>` only when requested. The .NET 11 framework supplies Microsoft's logging and DI abstractions. No provider is required by the library.
+Inject `IConditions` or use `[FromKeyedServices("domain")] IConditions conditions`. The DI adapter resolves the host's `ILogger<IConditions>` only when requested.
+
+On .NET 10, NuGet restores Microsoft's logging and DI abstraction packages as needed. Keep nuget.org available alongside the local feed when testing those integrations. On .NET 11, the shared framework supplies both abstractions. Your application chooses the logging provider and DI container.
 
 For a single operation use `result.LogFailure(logger)` or `report.LogFailure(logger)`. A configured logger already observes each failure, so use just one path to avoid duplicate events. IDs 1001, 1002 and 1003 identify validation, postcondition and precondition failures. Explicit report logging emits event 1004 with the failure count.
 
@@ -139,7 +143,7 @@ Change the namespace and package reference to `TIDS.Conditions`. Recompile calle
 
 ## Build and verify
 
-Use the SDK in [global.json](global.json), a .NET 10 runtime for the portable package smoke test, and a native toolchain for AOT. Run from the repository root.
+Use the SDK in [global.json](global.json), a .NET 10 runtime and a native toolchain for AOT. Run from the repository root. Clear the ignored `artifacts/consumer-cache` before testing a rebuild of the same package version.
 
 ```sh
 dotnet build TIDS.Conditions.slnx -c Release
@@ -150,6 +154,8 @@ dotnet run --project eng/PackageSmoke -c Release -f net11.0
 dotnet publish samples/TIDS.Conditions.NativeAot -c Release -r linux-x64 -o artifacts/native
 ./artifacts/native/TIDS.Conditions.NativeAot
 ```
+
+The [package smoke test](eng/PackageSmoke/Program.cs) consumes all five packages from the local feed on each runtime. It checks which assemblies loaded, captures a logged failure, exercises a keyed throwing policy and validates a generated model.
 
 The [Native AOT example](samples/TIDS.Conditions.NativeAot/Program.cs) exercises logging, generated model checks, a union and a custom exception. [BenchmarkDotNet cases](benchmarks/TIDS.Conditions.Benchmarks/Program.cs) cover successful guards, failed results and sequence searches. The benchmark project pins a BenchmarkDotNet preview for .NET 11 support. Run the cases with `dotnet run -c Release --project benchmarks/TIDS.Conditions.Benchmarks -- --filter '*'`. Append `--job Dry` to check execution without collecting representative measurements.
 

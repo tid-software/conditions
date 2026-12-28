@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <!-- Core, generators and analyzers ship together. Adapters follow by default. -->
+    <ConditionsVersion>0.1.0</ConditionsVersion>
+    <ConditionsLoggingVersion>$(ConditionsVersion)</ConditionsLoggingVersion>
+    <ConditionsDependencyInjectionVersion>$(ConditionsVersion)</ConditionsDependencyInjectionVersion>
+
+    <VersionPrefix>$(ConditionsVersion)</VersionPrefix>
+    <VersionPrefix Condition="'$(MSBuildProjectName)' == 'TIDS.Conditions.Logging'">$(ConditionsLoggingVersion)</VersionPrefix>
+    <VersionPrefix Condition="'$(MSBuildProjectName)' == 'TIDS.Conditions.DependencyInjection'">$(ConditionsDependencyInjectionVersion)</VersionPrefix>
+  </PropertyGroup>
+</Project>
