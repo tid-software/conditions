@@ -3,6 +3,7 @@
 [Aa]rtifacts/
 TestResults/
 BenchmarkDotNet.Artifacts/
+.bdn/
 *.nupkg
 *.snupkg
 *.user

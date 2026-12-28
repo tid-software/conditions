@@ -151,6 +151,6 @@ dotnet publish samples/TIDS.Conditions.NativeAot -c Release -r linux-x64 -o arti
 ./artifacts/native/TIDS.Conditions.NativeAot
 ```
 
-The [Native AOT example](samples/TIDS.Conditions.NativeAot/Program.cs) exercises logging, generated model checks, a union and a custom exception. [BenchmarkDotNet cases](benchmarks/TIDS.Conditions.Benchmarks/Program.cs) cover successful guards, failed results and sequence searches. Run them with `dotnet run -c Release --project benchmarks/TIDS.Conditions.Benchmarks -- --filter '*'`.
+The [Native AOT example](samples/TIDS.Conditions.NativeAot/Program.cs) exercises logging, generated model checks, a union and a custom exception. [BenchmarkDotNet cases](benchmarks/TIDS.Conditions.Benchmarks/Program.cs) cover successful guards, failed results and sequence searches. The benchmark project pins a BenchmarkDotNet preview for .NET 11 support. Run the cases with `dotnet run -c Release --project benchmarks/TIDS.Conditions.Benchmarks -- --filter '*'`. Append `--job Dry` to check execution without collecting representative measurements.
 
 The compatibility suite ports 1,373 behavioural tests from the upstream snapshot. Old harness, resource and formatter-serialization tests are excluded. The separate tests cover TIDS policies, observers, source generation, compiler diagnostics and one-shot inputs.
