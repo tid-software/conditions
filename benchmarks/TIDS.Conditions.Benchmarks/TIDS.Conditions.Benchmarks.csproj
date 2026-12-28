@@ -4,6 +4,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <ProjectReference Include="../../src/TIDS.Conditions/TIDS.Conditions.csproj" />
     <PackageReference Include="BenchmarkDotNet" />
   </ItemGroup>

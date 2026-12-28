@@ -5,7 +5,7 @@
 
   <ItemGroup>
     <!-- Keep the compiler extensions usable on Roslyn 5.0. Test them on the newer host. -->
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
     <PackageVersion Update="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" Condition="'$(MSBuildProjectName)' == 'TIDS.Conditions.Tests'" />
     <PackageVersion Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
     <!-- Only tests and the package consumer build a concrete service provider. -->
