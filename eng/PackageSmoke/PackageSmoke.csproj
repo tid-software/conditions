@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)../../artifacts/consumer-cache</RestorePackagesPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TIDS.Conditions" Version="$(VersionPrefix)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="TIDS.Conditions.DependencyInjection" Version="$(VersionPrefix)" />
+    <PackageReference Include="TIDS.Conditions.Logging" Version="$(VersionPrefix)" />
+    <PackageReference Include="TIDS.Conditions.Generators" Version="$(VersionPrefix)" PrivateAssets="all" />
+    <PackageReference Include="TIDS.Conditions.Analyzers" Version="$(VersionPrefix)" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

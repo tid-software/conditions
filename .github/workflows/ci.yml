@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Check agent skill links
+        run: node eng/tooling/sync-agent-skills.mjs --check
+      - name: Build
+        run: dotnet build TIDS.Conditions.slnx -c Release
+      - name: Test
+        run: dotnet test --solution TIDS.Conditions.slnx -c Release --no-build
+      - name: Pack
+        run: dotnet pack TIDS.Conditions.slnx -c Release --no-build -o artifacts/packages
+      - name: Exercise the packages from a local feed
+        run: |
+          dotnet run --project eng/PackageSmoke -c Release -f net10.0
+          dotnet run --project eng/PackageSmoke -c Release -f net11.0
+      - name: Publish and run the native sample
+        run: |
+          dotnet publish samples/TIDS.Conditions.NativeAot -c Release -r linux-x64 -o artifacts/native
+          ./artifacts/native/TIDS.Conditions.NativeAot

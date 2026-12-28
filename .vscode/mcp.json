@@ -1,0 +1,24 @@
+{
+  "servers": {
+    "jcodemunch": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        ".codex/mcp",
+        "--locked",
+        "jcodemunch-mcp"
+      ],
+      "env": {
+        "CODE_INDEX_PATH": ".jmunch/code-index",
+        "JCODEMUNCH_SHARE_SAVINGS": "0"
+      },
+      "type": "stdio"
+    },
+    "microsoft-learn": {
+      "url": "https://learn.microsoft.com/api/mcp",
+      "type": "http"
+    }
+  },
+  "inputs": []
+}

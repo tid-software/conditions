@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TIDS.Conditions/TIDS.Conditions.csproj" />
+    <Project Path="src/TIDS.Conditions.Analyzers/TIDS.Conditions.Analyzers.csproj" />
+    <Project Path="src/TIDS.Conditions.DependencyInjection/TIDS.Conditions.DependencyInjection.csproj" />
+    <Project Path="src/TIDS.Conditions.Generators/TIDS.Conditions.Generators.csproj" />
+    <Project Path="src/TIDS.Conditions.Logging/TIDS.Conditions.Logging.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TIDS.Conditions.CompatibilityTests/TIDS.Conditions.CompatibilityTests.csproj" />
+    <Project Path="tests/TIDS.Conditions.Tests/TIDS.Conditions.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/TIDS.Conditions.NativeAot/TIDS.Conditions.NativeAot.csproj" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/TIDS.Conditions.Benchmarks/TIDS.Conditions.Benchmarks.csproj" />
+  </Folder>
+</Solution>

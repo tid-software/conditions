@@ -1,0 +1,14 @@
+<Project Sdk="MSTest.Sdk/4.5.3">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <TestingExtensionsProfile>None</TestingExtensionsProfile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/TIDS.Conditions/TIDS.Conditions.csproj" />
+    <ProjectReference Include="../../src/TIDS.Conditions.DependencyInjection/TIDS.Conditions.DependencyInjection.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <ProjectReference Include="../../src/TIDS.Conditions.Analyzers/TIDS.Conditions.Analyzers.csproj" />
+    <ProjectReference Include="../../src/TIDS.Conditions.Generators/TIDS.Conditions.Generators.csproj" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+  </ItemGroup>
+</Project>

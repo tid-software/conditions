@@ -1,0 +1,10 @@
+<Project Sdk="MSTest.Sdk/4.5.3">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <TestingExtensionsProfile>None</TestingExtensionsProfile>
+    <Nullable>annotations</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/TIDS.Conditions/TIDS.Conditions.csproj" />
+  </ItemGroup>
+</Project>

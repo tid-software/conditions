@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net11.0</TargetFrameworks>
+    <IsAotCompatible Condition="'$(TargetFramework)' == 'net11.0'">true</IsAotCompatible>
+    <Description>Fluent preconditions, postconditions and non-throwing validation with immutable, local policies.</Description>
+  </PropertyGroup>
+</Project>

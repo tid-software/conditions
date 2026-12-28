@@ -1,0 +1,11 @@
+[mcp_servers.jcodemunch]
+command = "uv"
+args = ["run", "--project", ".codex/mcp", "--locked", "jcodemunch-mcp"]
+startup_timeout_sec = 30
+
+[mcp_servers.jcodemunch.env]
+CODE_INDEX_PATH = ".jmunch/code-index"
+JCODEMUNCH_SHARE_SAVINGS = "0"
+
+[mcp_servers.microsoft-learn]
+url = "https://learn.microsoft.com/api/mcp"

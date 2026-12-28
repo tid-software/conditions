@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Description>Default and keyed validation policies for Microsoft dependency injection.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TIDS.Conditions.Logging/TIDS.Conditions.Logging.csproj" />
+  </ItemGroup>
+</Project>

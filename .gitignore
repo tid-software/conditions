@@ -1,0 +1,17 @@
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+TestResults/
+BenchmarkDotNet.Artifacts/
+*.nupkg
+*.snupkg
+*.user
+*.suo
+.vs/
+.idea/
+.DS_Store
+.env
+.env.*
+.jmunch/
+.codex/mcp/.venv/
+__pycache__/
